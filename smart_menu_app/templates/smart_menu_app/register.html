@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registracija - Smart Menu</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        body {
+            background-image: url("https://img.freepik.com/free-photo/top-view-fast-food-mix-mozzarella-sticks-club-sandwich-hamburger-mushroom-pizza-caesar-shrimp-salad-french-fries-ketchup-mayo-cheese-sauces-table_141793-3998.jpg?semt=ais_hybrid&w=740&q=80");
+            background-size: 2000px;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header, footer {
+            background-color: #ff6f3c;
+            color: white;
+            padding: 1rem 0;
+        }
+        
+        /* HEADER STYLES */
+        .header-container {
+            position: relative;
+            padding: 1rem 0;
+        }
+        
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        /* GLAVNI HEADER DUGMIĆI (centrirani) */
+        .header-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .header-btn {
+            background-color: white;
+            color: #ff6f3c;
+            border: 2px solid white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .header-btn:hover {
+            background-color: #ff6f3c;
+            color: white;
+            border-color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        /* REGISTER CARD STYLES */
+        .register-container {
+            max-width: 500px;
+            margin: 50px auto;
+            flex: 1;
+        }
+        
+        .register-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 2rem;
+        }
+        
+        .register-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .register-header h2 {
+            color: #d9480f;
+        }
+        
+        .register-form .form-control-lg {
+            padding: 12px 15px;
+            font-size: 1.1rem;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+        }
+        
+        .register-form .form-control-lg:focus {
+            border-color: #ff6f3c;
+            box-shadow: 0 0 0 0.25rem rgba(255, 111, 60, 0.25);
+        }
+        
+        .register-btn {
+            background-color: #ff6f3c;
+            border-color: #ff6f3c;
+            padding: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .register-btn:hover {
+            background-color: #e65a2b;
+            border-color: #e65a2b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .register-links {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        .register-links a {
+            color: #ff6f3c;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .register-links a:hover {
+            text-decoration: underline;
+        }
+        
+        /* FOOTER FIX */
+        .main-content {
+            flex: 1;
+        }
+        
+        footer {
+            margin-top: auto;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .header-buttons {
+                flex-wrap: wrap;
+            }
+            
+            .header-btn {
+                margin-bottom: 5px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .header-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .header-btn {
+                width: 80%;
+            }
+            
+            .register-container {
+                margin: 20px auto;
+                padding: 0 15px;
+            }
+            
+            .register-card {
+                padding: 1.5rem;
+            }
+            
+            .register-form .form-control-lg {
+                padding: 10px 12px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="text-center mb-4">
+    <div class="container header-container">
+        <div class="header-content">
+            <h1>Smart Menu</h1>
+            <p>AI savetnik za jela 🍽️</p>
+        </div>
+        
+        <!-- GLAVNA NAVIGACIJA -->
+       
+    </div>
+</header>
+
+<!-- REGISTRACIJA FORMA -->
+<div class="main-content">
+    <div class="register-container">
+        <div class="register-card">
+            <div class="register-header">
+                <h2>Registracija</h2>
+                <p class="text-muted">Kreirajte svoj nalog</p>
+            </div>
+            
+            <form method="POST" action="{% url 'register' %}" class="register-form">
+                {% csrf_token %}
+                
+                <div class="mb-3">
+                    <label for="username" class="form-label fw-bold">Korisničko ime:</label>
+                    <input type="text" class="form-control form-control-lg" name="username" 
+                           placeholder="Unesite korisničko ime" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-bold">Email adresa:</label>
+                    <input type="email" class="form-control form-control-lg" name="email" 
+                           placeholder="ime@example.com" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="password1" class="form-label fw-bold">Lozinka:</label>
+                    <input type="password" class="form-control form-control-lg" name="password1" 
+                           placeholder="Unesite lozinku" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="password2" class="form-label fw-bold">Potvrdite lozinku:</label>
+                    <input type="password" class="form-control form-control-lg" name="password2" 
+                           placeholder="Ponovite lozinku" required>
+                </div>
+                
+                <button type="submit" class="btn register-btn w-100 mt-3">
+                    Registruj se
+                </button>
+            </form>
+            
+            <!-- PORUKE -->
+            {% if messages %}
+            <div class="mt-4">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <!-- LINK ZA LOGIN -->
+            <div class="register-links">
+                <p class="mb-0">Već imate nalog? 
+                    <a href="{% url 'login' %}">Prijavite se ovde</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="text-center mt-5">
+    <div class="container">
+        <p>&copy; 2026 Smart Menu | AI Food Advisor</p>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Validacija register forme
+    document.addEventListener('DOMContentLoaded', function() {
+        const registerForm = document.querySelector('form[action*="register"]');
+        if (registerForm) {
+            registerForm.addEventListener('submit', function(e) {
+                const username = this.querySelector('input[name="username"]');
+                const email = this.querySelector('input[name="email"]');
+                const password1 = this.querySelector('input[name="password1"]');
+                const password2 = this.querySelector('input[name="password2"]');
+                
+                let isValid = true;
+                let errorMessage = '';
+                
+                // Provera polja
+                if (!username.value.trim()) {
+                    isValid = false;
+                    errorMessage += '• Unesite korisničko ime\n';
+                } else if (username.value.length < 3) {
+                    isValid = false;
+                    errorMessage += '• Korisničko ime mora imati najmanje 3 karaktera\n';
+                }
+                
+                if (!email.value.trim()) {
+                    isValid = false;
+                    errorMessage += '• Unesite email adresu\n';
+                } else if (!isValidEmail(email.value)) {
+                    isValid = false;
+                    errorMessage += '• Unesite validnu email adresu\n';
+                }
+                
+                if (!password1.value.trim()) {
+                    isValid = false;
+                    errorMessage += '• Unesite lozinku\n';
+                } else if (password1.value.length < 6) {
+                    isValid = false;
+                    errorMessage += '• Lozinka mora imati najmanje 6 karaktera\n';
+                }
+                
+                if (password1.value !== password2.value) {
+                    isValid = false;
+                    errorMessage += '• Lozinke se ne poklapaju\n';
+                }
+                
+                if (!isValid) {
+                    e.preventDefault();
+                    alert('Popravite sledeće greške:\n\n' + errorMessage);
+                }
+            });
+        }
+        
+        // Provera email formata
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // Dodaj efekat za input polja
+        const inputs = document.querySelectorAll('.form-control');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.borderColor = '#ff6f3c';
+                this.style.boxShadow = '0 0 0 0.25rem rgba(255, 111, 60, 0.25)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.style.borderColor = '#dee2e6';
+                this.style.boxShadow = 'none';
+            });
+        });
+        
+        // Prikaz snage lozinke (opciono)
+        const password1Input = document.querySelector('input[name="password1"]');
+        if (password1Input) {
+            password1Input.addEventListener('input', function() {
+                showPasswordStrength(this.value);
+            });
+        }
+        
+        function showPasswordStrength(password) {
+            let strength = 0;
+            const strengthText = document.getElementById('passwordStrength');
+            
+            if (!strengthText) return;
+            
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            const strengthLabels = ['Veoma slaba', 'Slaba', 'Dobra', 'Jaka', 'Veoma jaka'];
+            const strengthColors = ['danger', 'warning', 'info', 'primary', 'success'];
+            
+            strengthText.textContent = `Snaga lozinke: ${strengthLabels[strength]}`;
+            strengthText.className = `badge bg-${strengthColors[strength]}`;
+        }
+    });
+</script>
+
+</body>
+</html>
